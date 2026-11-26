@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+
+# Packed builds and Chrome's "Pack extension" signing key
+*.zip
+*.crx
+*.pem

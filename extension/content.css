@@ -1,0 +1,148 @@
+/* Tick button injected under GitHub PR links in Google Chat.
+   `all: initial` drops the text styles the elements would inherit from Chat;
+   !important keeps Chat's stylesheets from overriding these. */
+
+prq-row {
+  all: initial !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 6px 0 2px !important;
+  font: 400 12px/1.5 "Google Sans", Roboto, Arial, sans-serif !important;
+  user-select: none !important; /* keep the button out of copied message text */
+}
+
+prq-item {
+  all: initial !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font: inherit !important;
+}
+
+prq-item[data-done] {
+  animation: prq-fade 2.5s ease-in forwards !important;
+}
+
+prq-row .prq-btn {
+  all: initial !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  border: 1px solid #1a7f37 !important;
+  border-radius: 11px !important;
+  background: #1f883d !important;
+  color: #fff !important;
+  font: 600 12px/20px "Google Sans", Roboto, Arial, sans-serif !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+prq-row .prq-btn svg {
+  display: block !important;
+  flex: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  overflow: visible !important;
+}
+
+prq-row .prq-btn svg path {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 3 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* "#598" next to the tick, only when one message links several PRs. */
+prq-num {
+  all: initial !important;
+  display: none !important;
+  color: inherit !important;
+  font: inherit !important;
+}
+
+prq-row:has(> prq-item + prq-item) .prq-btn {
+  width: auto !important;
+  padding: 0 8px 0 5px !important;
+}
+
+prq-row:has(> prq-item + prq-item) prq-num {
+  display: inline !important;
+}
+
+prq-row .prq-btn:hover {
+  background: #1a7f37 !important;
+}
+
+prq-row .prq-btn:focus-visible {
+  outline: 2px solid #0969da !important;
+  outline-offset: 2px !important;
+}
+
+prq-row .prq-btn[data-state="busy"] {
+  opacity: 0.75 !important;
+  cursor: progress !important;
+}
+
+prq-row .prq-btn[data-state="busy"] svg {
+  animation: prq-spin 0.8s linear infinite !important;
+}
+
+prq-row .prq-btn[data-state="done"] {
+  background: #dafbe1 !important;
+  color: #1a7f37 !important;
+  cursor: default !important;
+}
+
+prq-row .prq-btn[data-state="error"] {
+  background: #fff !important;
+  border-color: #cf222e !important;
+  color: #cf222e !important;
+}
+
+prq-msg {
+  all: initial !important;
+  display: inline !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: #ffebe9 !important;
+  color: #82071e !important;
+  font: 400 12px/1.5 "Google Sans", Roboto, Arial, sans-serif !important;
+  overflow-wrap: anywhere !important;
+}
+
+prq-msg[data-kind="done"] {
+  background: #dafbe1 !important;
+  color: #116329 !important;
+}
+
+prq-msg:empty {
+  display: none !important;
+}
+
+prq-msg a {
+  all: initial !important;
+  color: inherit !important;
+  font: inherit !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+
+@keyframes prq-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes prq-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}

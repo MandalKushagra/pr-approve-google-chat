@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PR Approve for Google Chat</title>
+  <style>
+    :root { color-scheme: light dark; font: 14px/1.45 system-ui, sans-serif; }
+    body { margin: 0; min-width: 360px; }
+    main { max-width: 440px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    p { margin: 0 0 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input { box-sizing: border-box; width: 100%; padding: 6px 8px; font: 13px ui-monospace, monospace; }
+    .actions { display: flex; gap: 8px; margin-top: 8px; }
+    button { padding: 5px 12px; font: inherit; border-radius: 6px; cursor: pointer; }
+    #save { background: #1f883d; border: 1px solid #1a7f37; color: #fff; }
+    #status { padding: 8px 10px; border-radius: 6px; background: rgba(127, 127, 127, 0.14); }
+    #status[data-kind="good"] { background: #dafbe1; color: #116329; }
+    #status[data-kind="warn"] { background: #fff8c5; color: #7d4e00; }
+    #status[data-kind="bad"] { background: #ffebe9; color: #82071e; }
+    details { margin-top: 16px; }
+    summary { cursor: pointer; font-weight: 600; }
+    ol { margin: 4px 0 12px; padding-left: 20px; }
+    li { margin: 3px 0; }
+    .muted { opacity: 0.75; font-size: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>PR Approve for Google Chat</h1>
+  <p class="muted">Adds a ✓ tick under GitHub pull request links in Google Chat that still need your approval. Approvals are submitted as you, with your token.</p>
+
+  <p id="status" role="status">Checking saved token…</p>
+
+  <form id="form" autocomplete="off">
+    <label for="token">GitHub personal access token</label>
+    <input id="token" type="password" spellcheck="false" placeholder="github_pat_… or ghp_…" required>
+    <div class="actions">
+      <button id="save" type="submit">Save</button>
+      <button id="clear" type="button" hidden>Remove saved token</button>
+    </div>
+  </form>
+
+  <details>
+    <summary>How to create the token</summary>
+    <p><strong>Fine-grained token (preferred)</strong></p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+      <li>Resource owner: your company org. Repository access: all repositories, or the ones you review.</li>
+      <li>Repository permissions: <b>Pull requests → Read and write</b>. Nothing else is needed.</li>
+      <li>Generate it and paste it above. If your org approves tokens, it works once an admin approves it.</li>
+    </ol>
+    <p><strong>Classic token (if your org blocks fine-grained tokens)</strong></p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=PR%20Approve%20for%20Google%20Chat" target="_blank" rel="noopener">a new classic token with the repo scope</a> and generate it.</li>
+      <li>If your org uses single sign-on, click <b>Configure SSO</b> next to the token and <b>Authorize</b> the org.</li>
+    </ol>
+  </details>
+
+  <p class="muted">The token is kept in this browser profile only (not synced) and is sent only to api.github.com.</p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
