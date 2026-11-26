@@ -195,7 +195,6 @@
     button.title = TITLES[state](name);
     button.setAttribute('aria-label', TITLES[state](name));
     button.disabled = state === 'busy' || state === 'done';
-    // The number only shows when one message links several PRs (see content.css).
     const num = document.createElement(NUM_TAG);
     num.textContent = `#${pr.number}`;
     button.replaceChildren(icon(state), num);

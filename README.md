@@ -17,7 +17,8 @@ PRs that still need your approval. Clicking it submits an approving review on Gi
 - **One click:** the tick spins while GitHub works, says "Approved", then disappears.
 - **Clear errors:** when GitHub refuses, the reason appears next to the tick: no access to the repo, single
   sign-on not authorized, expired token, and so on. Clicking the tick retries.
-- **Several PRs in one message:** each tick shows its PR number so you can tell them apart.
+- **Labelled:** each tick shows its PR number (`✓ #42`), so you can tell them apart when one message links
+  several PRs.
 - Understands `/pull/123`, `/pull/123/files`, `/pull/123/changes` and Google's `google.com/url?q=…` link
   wrapping. Ignores links you're still typing in the message box.
 

@@ -90,7 +90,7 @@ a tick anywhere, see [Troubleshooting](#troubleshooting).
 
 - **Click the ✓.** It spins, shows **Approved**, and disappears. There is no confirmation step, and GitHub
   approves the PR's latest commit at the moment you click.
-- **Several PRs in one message:** each tick shows its PR number (`✓ #43  ✓ #44`).
+- **Each tick shows its PR number** (`✓ #42`). One message with several PRs gets one tick per PR.
 - **Red retry icon with a message:** GitHub refused. The message says why. Click the icon to try again.
 - **Hover** over a tick to see exactly which PR it approves.
 

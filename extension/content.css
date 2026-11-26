@@ -4,17 +4,18 @@
 
 prq-row {
   all: initial !important;
+  user-select: none !important; /* keep it out of copied message text */
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
   gap: 6px !important;
   margin: 6px 0 2px !important;
   font: 400 12px/1.5 "Google Sans", Roboto, Arial, sans-serif !important;
-  user-select: none !important; /* keep the button out of copied message text */
 }
 
 prq-item {
   all: initial !important;
+  user-select: none !important; /* keep it out of copied message text */
   display: inline-flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -28,14 +29,14 @@ prq-item[data-done] {
 
 prq-row .prq-btn {
   all: initial !important;
+  user-select: none !important; /* keep it out of copied message text */
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 3px !important;
-  width: 22px !important;
   height: 22px !important;
-  padding: 0 !important;
+  padding: 0 8px 0 5px !important;
   border: 1px solid #1a7f37 !important;
   border-radius: 11px !important;
   background: #1f883d !important;
@@ -43,7 +44,6 @@ prq-row .prq-btn {
   font: 600 12px/20px "Google Sans", Roboto, Arial, sans-serif !important;
   white-space: nowrap !important;
   cursor: pointer !important;
-  user-select: none !important;
 }
 
 prq-row .prq-btn svg {
@@ -62,21 +62,13 @@ prq-row .prq-btn svg path {
   stroke-linejoin: round !important;
 }
 
-/* "#598" next to the tick, only when one message links several PRs. */
+/* "#598" next to the tick. */
 prq-num {
   all: initial !important;
-  display: none !important;
+  user-select: none !important; /* keep it out of copied message text */
+  display: inline !important;
   color: inherit !important;
   font: inherit !important;
-}
-
-prq-row:has(> prq-item + prq-item) .prq-btn {
-  width: auto !important;
-  padding: 0 8px 0 5px !important;
-}
-
-prq-row:has(> prq-item + prq-item) prq-num {
-  display: inline !important;
 }
 
 prq-row .prq-btn:hover {
@@ -111,6 +103,7 @@ prq-row .prq-btn[data-state="error"] {
 
 prq-msg {
   all: initial !important;
+  user-select: none !important; /* keep it out of copied message text */
   display: inline !important;
   padding: 2px 8px !important;
   border-radius: 6px !important;
@@ -131,6 +124,7 @@ prq-msg:empty {
 
 prq-msg a {
   all: initial !important;
+  user-select: none !important; /* keep it out of copied message text */
   color: inherit !important;
   font: inherit !important;
   font-weight: 600 !important;
